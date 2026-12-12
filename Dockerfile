@@ -15,6 +15,12 @@ RUN npm run build
 
 FROM node:${NODE_VERSION}-alpine
 
+ARG VERSION
+ARG REVISION
+
+LABEL org.opencontainers.image.version=${VERSION}
+LABEL org.opencontainers.image.revision=${REVISION}
+
 WORKDIR /app
 
 COPY --from=builder /app/dist .
