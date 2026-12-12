@@ -3,9 +3,12 @@ FROM node:${NODE_VERSION}
 
 WORKDIR /app
 
-COPY . .
+COPY package.json .
+COPY package-lock.json .
 
 RUN npm ci
+
+COPY . .
 
 RUN npm run build
 
